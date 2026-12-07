@@ -222,7 +222,8 @@ a { color: inherit; }
 
 /* Aviso */
 .aviso { position: fixed; left: 50%; top: 88px; transform: translate(-50%, -300%); background: var(--verde); color: #fff; padding: 12px 20px; border-radius: 999px; font-weight: 700; font-size: .9rem; box-shadow: var(--sombra); z-index: 80; transition: transform .3s; max-width: calc(100% - 32px); text-align: center; }
-.aviso.mostra { transform: translate(-50%, 0); }
+.aviso:not(.mostra) { opacity: 0; visibility: hidden; transition: transform .3s, opacity .3s, visibility 0s .3s; }
+.aviso.mostra { transform: translate(-50%, 0); opacity: 1; visibility: visible; }
 
 /* Revelar ao rolar */
 .js .revelar { opacity: 0; transform: translateY(24px); transition: opacity .7s ease, transform .7s ease; }
@@ -271,4 +272,28 @@ a { color: inherit; }
   .b1 { left: 0; }
   .b2 { right: 0; }
   .busca { min-width: 100%; }
+}
+
+/* ===== Modo escuro automático (segue o aparelho) ===== */
+:root { color-scheme: light; }
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --papel: #0E1714; --branco: #16221E; --texto: #ECE7DC; --suave: #A9B4AF; --borda: #26352F;
+    --verde-claro: #16302A; --dourado-claro: #3A3325;
+    --sombra: 0 10px 30px rgba(0, 0, 0, .45);
+  }
+  .topo { background: rgba(14, 23, 20, .94); }
+  .topo.rolado { box-shadow: 0 6px 20px rgba(0, 0, 0, .4); }
+  .btn-carrinho, .bolha, .cat-card, .catalogo, .filtro, .produto, .passos li, .fechar, .qtd, .gaveta-rodape, .modal-caixa { background: #16221E; }
+  .titulo-secao, .menu a, .btn-carrinho, .bolha, .cat-card, .filtro, .produto h3, .preco, .diferenciais b, .dif-icone, .passos b, .gaveta-topo h2, .fechar, .item-preco, .qtd button, .total b, .modal-info h3, .opcoes span { color: #E3CFA0; }
+  .titulo-secao, .produto h3, .modal-info h3, .gaveta-topo h2 { color: #F2ECDF; }
+  .filtro[aria-selected="true"], .opcoes input:checked + span { background: #2E6B52; border-color: #2E6B52; color: #fff; }
+  .btn-primario, .btn-add, .sobre-ano, .pular, .aviso { background: #2E6B52; }
+  .btn-claro { color: #F2ECDF; }
+  .rodape { background: #08100D; }
+  .hamburguer span { background: #E3CFA0; }
+  .hero h1 em { color: #E3CFA0; }
+  .etiqueta, .num, .sobre-ano { background: #2E6B52; color: #F6EBCF; }
+  .sobre-ano b { color: #F6EBCF; }
 }
