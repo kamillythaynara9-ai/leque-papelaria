@@ -297,3 +297,6 @@ a { color: inherit; }
   .etiqueta, .num, .sobre-ano { background: #2E6B52; color: #F6EBCF; }
   .sobre-ano b { color: #F6EBCF; }
 }
+
+/* Cartões do catálogo do mesmo tamanho: preço e botão sempre alinhados no fim do cartão */
+.produto-rodape { margin-top: auto; padding-top: 8px; }
